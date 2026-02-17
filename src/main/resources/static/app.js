@@ -1,5 +1,8 @@
 const stompClient = new StompJs.Client({
-    brokerURL: 'ws://localhost:8080/ws'
+    brokerURL: 'ws://localhost:8080/ws',
+    connectHeaders: {
+        userId: 'user123'
+    }
 });
 
 stompClient.onConnect = (frame) => {
@@ -32,6 +35,13 @@ function setConnected(connected) {
 }
 
 function connect() {
+    let userId = $("#userId").val();
+    console.log(userId);
+
+    stompClient.connectHeaders = {
+        userId: userId
+    };
+
     stompClient.activate();
 }
 
